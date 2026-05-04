@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Записи сообщества {{ group.title }}{% endblock %}
+{% block header %} {{ group.title }} {% endblock %}
+{% block content %}
+
+    {% for post in page %}
+    {% ifchanged %}
+    <p>{{ group.description }}</p>
+    {% endifchanged %}
+    {% include "includes/post_item.html" with post=post %}
+    {% endfor %}
+
+    {% include "includes/paginator.html" %}
+
+{% endblock %} 
